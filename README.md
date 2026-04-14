@@ -16,12 +16,11 @@
 
 ---
 
-### 📊 GitHub Stats
+## GitHub Stats
 
-<p align="center">
-  <a href="http://www.github.com/cancancann"><img src="https://github-readme-stats.vercel.app/api?username=cancancann&show_icons=true&hide=&count_private=true&title_color=ef4444&text_color=ffffff&icon_color=ef4444&bg_color=1c1917&hide_border=true&show_icons=true" alt="cancancann's GitHub stats" /></a>
-  <a href="http://www.github.com/cancancann"><img src="https://github-readme-stats.vercel.app/api/top-langs?username=cancancann&show_icons=true&locale=en&layout=compact&bg_color=1c1917&hide_border=true&title_color=ef4444&text_color=ffffff&icon_color=ef4444" alt="cancancann" /></a>
-</p>
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=cancancann&show_icons=true&theme=radical)
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=cancancann&layout=compact&theme=radical)
 
 ---
 
