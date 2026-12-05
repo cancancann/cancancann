@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" role="img" aria-label="GitHub activity over the last 12 months">
+<defs><linearGradient id="base" x2="0.8" y2="1"><stop stop-color="#565d63"/><stop offset="1" stop-color="#41464c"/></linearGradient><radialGradient id="shine" cx="47%" cy="0%" r="79%" gradientTransform="translate(0 0) scale(1 .65)"><stop stop-color="#858b90" stop-opacity=".78"/><stop offset="1" stop-color="#858b90" stop-opacity="0"/></radialGradient><clipPath id="bar"><rect x="35" y="173" width="930" height="11" rx="5.5"/></clipPath></defs>
+<rect x="1" y="1" width="998" height="288" rx="23" fill="url(#base)" stroke="#737c86" stroke-width="1.4"/><rect x="2" y="2" width="996" height="286" rx="22" fill="url(#shine)"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+<text x="35" y="38" fill="#aab4c2" font-size="14" font-weight="600" text-anchor="start" letter-spacing="1.5">LAST 12 MONTHS</text>
+<text x="35" y="76" fill="#e6edf3" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">—</text>
+<text x="35" y="99" fill="#aab4c2" font-size="12" font-weight="600" text-anchor="start" letter-spacing="1">CONTRIBUTIONS</text>
+<text x="180" y="76" fill="#e6edf3" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">—</text>
+<text x="180" y="99" fill="#aab4c2" font-size="12" font-weight="600" text-anchor="start" letter-spacing="1">COMMITS</text>
+<text x="325" y="76" fill="#e6edf3" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">—</text>
+<text x="325" y="99" fill="#aab4c2" font-size="12" font-weight="600" text-anchor="start" letter-spacing="1">PULL REQUESTS</text>
+<text x="470" y="76" fill="#e6edf3" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">—</text>
+<text x="470" y="99" fill="#aab4c2" font-size="12" font-weight="600" text-anchor="start" letter-spacing="1">ACTIVE DAYS</text>
+<path d="M655 108 H965" stroke="#aab4c2" stroke-dasharray="3 4" opacity=".45"/>
+<text x="965" y="131" fill="#aab4c2" font-size="12" font-weight="600" text-anchor="end" letter-spacing="1.0">CONTRIBUTIONS PER WEEK</text>
+<text x="35" y="158" fill="#aab4c2" font-size="14" font-weight="600" text-anchor="start" letter-spacing="1.5">LANGUAGES</text>
+<rect x="35" y="173" width="930" height="11" rx="5.5" fill="#aab4c2" opacity=".25"/>
+<text x="35" y="213" fill="#aab4c2" font-size="14" font-weight="600" text-anchor="start" letter-spacing="0">Language data will appear after the first successful workflow.</text>
+<text x="965" y="269" fill="#aab4c2" font-size="12" font-weight="400" text-anchor="end" letter-spacing="0">Waiting for first GitHub Actions run</text>
+</g></svg>

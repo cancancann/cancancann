@@ -1,0 +1,10 @@
+KURULUM
+1. https://github.com/cancancann/cancancann adresindeki public profil reposunu aç.
+2. ZIP içeriğini repo köküne kopyala. .github klasörü gizli olabilir; onu da kopyala.
+3. Commit ve push yap. Mevcut başka dosyaları silme.
+4. Actions > Update Activity Card > Run workflow seç.
+5. İlk başarılı çalışmada SVG dosyaları gerçek verilerle güncellenir.
+
+Her gün 03:23 UTC (Türkiye 06:23) civarında çalışacak şekilde planlandı. GitHub geciktirebilir. GITHUB_TOKEN otomatik oluşturulur; ek secret gerekmez. Kurum/repo politikası yazmaya izin vermiyorsa Settings > Actions > General > Workflow permissions ayarını kontrol et.
+
+Katkı takvimi GitHub'ın API'de görünür kıldığı veridir; commit ve PR sayıları token erişimine bağlıdır. Dil dağılımı yalnızca sahip olduğun public, fork olmayan repolardaki dil byte miktarlarına dayanır; son 12 aya özel değildir ve yetkinlik ölçümü değildir. Kart ilk çalışmaya kadar tire gösterir. İkonlar için skillicons.dev kullanılır. Canlı GitHub Actions çalışması bu paketin hazırlanması sırasında doğrulanmamıştır.
