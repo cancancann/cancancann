@@ -37,7 +37,7 @@
 
 <p>
   <img align="right" src="https://pngimg.com/uploads/deadpool/deadpool_PNG87.png" height="140" alt="Deadpool">
-  <img src="https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f3af.png" height="140" alt="Target">
+  <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3af/512.png" height="140" alt="Target">
 </p>
 
 <picture>
