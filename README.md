@@ -1,36 +1,52 @@
-## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hand-dark.svg"><img src="assets/hand-light.svg" width="28" align="absmiddle" alt=""></picture> Hi there, I'm Hikmet Can
 
-### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/code-dark.svg"><img src="assets/code-light.svg" width="24" align="absmiddle" alt=""></picture> Developer | Frontend · Mobile · Backend
+## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hand-dark.svg"><img src="assets/hand-light.svg" width="28" align="absmiddle"></picture> Hi there, I'm Hikmet Can
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/code-dark.svg"><img src="assets/code-light.svg" width="24" align="absmiddle"></picture> Developer | Frontend · Mobile · Backend
 
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/laptop-dark.svg"><img src="assets/laptop-light.svg" width="20" align="absmiddle" alt=""></picture> Passionate about building web and mobile applications.<br>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/target-dark.svg"><img src="assets/target-light.svg" width="20" align="absmiddle" alt=""></picture> Currently learning TypeScript and Java Spring Boot.<br>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/rocket-dark.svg"><img src="assets/rocket-light.svg" width="20" align="absmiddle" alt=""></picture> Always eager to learn, collaborate, and grow as a developer.
+  <img src="assets/laptop-dark.svg" width="20" align="absmiddle"> Passionate about building web and mobile applications.<br>
+  <img src="assets/target-dark.svg" width="20" align="absmiddle"> Currently learning TypeScript and Java Spring Boot.<br>
+  <img src="assets/rocket-dark.svg" width="20" align="absmiddle"> Always eager to learn, collaborate, and grow as a developer.
 </p>
 
 <p>
-  <a href="https://www.github.com/cancancann"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=github&amp;theme=dark"><img src="https://skillicons.dev/icons?i=github&amp;theme=light" width="36" alt="GitHub"></picture></a>
-  <a href="https://www.linkedin.com/in/hikmet-can-%C3%B6yke-48699a195/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linkedin&amp;theme=dark"><img src="https://skillicons.dev/icons?i=linkedin&amp;theme=light" width="36" alt="LinkedIn"></picture></a>
-  <a href="mailto:hikmetcandev@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/mail-dark.svg"><img src="assets/mail-light.svg" width="36" alt="Email"></picture></a>
-  <a href="https://cancancann.github.io/hikmetcanoyke.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/web-dark.svg"><img src="assets/web-light.svg" width="36" alt="Website"></picture></a>
+  <a href="https://github.com/cancancann"><img src="https://skillicons.dev/icons?i=github" width="36"></a>
+  <a href="https://www.linkedin.com/in/hikmet-can-%C3%B6yke-48699a195/"><img src="https://skillicons.dev/icons?i=linkedin" width="36"></a>
+  <a href="mailto:hikmetcandev@gmail.com"><img src="assets/mail-dark.svg" width="36"></a>
+  <a href="https://cancancann.github.io/hikmetcanoyke.github.io/"><img src="assets/web-dark.svg" width="36"></a>
 </p>
 
-📫 [hikmetcandev@gmail.com](mailto:hikmetcandev@gmail.com) · [hikmetcandeveloper@gmail.com](mailto:hikmetcandeveloper@gmail.com) · [Website](https://cancancann.github.io/hikmetcanoyke.github.io/)
+### <img src="assets/settings-dark.svg" width="24" align="absmiddle"> Languages and Tools
 
-### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/settings-dark.svg"><img src="assets/settings-light.svg" width="24" align="absmiddle" alt=""></picture> Languages and Tools
+<p>
+  <img src="https://skillicons.dev/icons?i=ts" width="44" alt="TypeScript">
+  <img src="https://skillicons.dev/icons?i=java" width="44" alt="Java">
+  <img src="https://skillicons.dev/icons?i=spring" width="44" alt="Spring Boot">
+  <img src="https://skillicons.dev/icons?i=js" width="44" alt="JavaScript">
+  <img src="https://skillicons.dev/icons?i=react" width="44" alt="React">
+  <img src="https://skillicons.dev/icons?i=nextjs" width="44" alt="Next.js">
+  <img src="https://skillicons.dev/icons?i=angular" width="44" alt="Angular">
+  <img src="https://skillicons.dev/icons?i=mysql" width="44" alt="MySQL">
+  <img src="https://skillicons.dev/icons?i=mongodb" width="44" alt="MongoDB">
+  <img src="https://skillicons.dev/icons?i=docker" width="44" alt="Docker">
+  <img src="https://skillicons.dev/icons?i=git" width="44" alt="Git">
+  <img src="https://skillicons.dev/icons?i=github" width="44" alt="GitHub">
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,java,spring,mysql,docker,js,nextjs,react,angular,mongodb&amp;theme=dark&amp;perline=10">
-  <img src="https://skillicons.dev/icons?i=ts,java,spring,mysql,docker,js,nextjs,react,angular,mongodb&amp;theme=light&amp;perline=10" alt="TypeScript, Java, Spring Boot, MySQL, Docker, JavaScript, Next.js, React, React Native (React icon), Angular, MongoDB">
-</picture>
+### <img src="assets/activity-dark.svg" width="24" align="absmiddle"> Activity
 
-<sub>React · React Native · Next.js · Java · Spring Boot · TypeScript · JavaScript · Angular · MySQL · MongoDB · Docker</sub>
-
-### <picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="24" align="absmiddle" alt=""></picture> Activity
+<p>
+  <img align="right" src="https://pngimg.com/uploads/deadpool/deadpool_PNG87.png" height="140" alt="Deadpool">
+  <img src="https://raw.githubusercontent.com/googlefonts/noto-emoji/main/png/128/emoji_u1f3af.png" height="140" alt="Target">
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="activity-dark.svg">
-  <img src="activity-light.svg" width="100%" alt="GitHub activity in the last 12 months">
+  <img src="activity-light.svg" width="100%" alt="Activity in the last 12 months">
 </picture>
 
-<p><img src="https://komarev.com/ghpvc/?username=cancancann&amp;label=Profile%20views&amp;color=0e75b6&amp;style=flat" alt="Profile views"></p>
+<p align="right">
+  <img src="https://komarev.com/ghpvc/?username=cancancann&label=Profile%20views&color=555555&style=flat" alt="Profile views">
+</p>
+
+<!-- Deadpool artwork: https://pngimg.com/image/63316 -->
