@@ -35,11 +35,6 @@
 
 ### <img src="assets/activity-dark.svg" width="24" align="absmiddle"> Activity
 
-<p>
-  <img align="right" src="https://pngimg.com/uploads/deadpool/deadpool_PNG87.png" height="140" alt="Deadpool">
-  <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3af/512.png" height="140" alt="Target">
-</p>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="activity-dark.svg">
   <img src="activity-light.svg" width="100%" alt="Activity in the last 12 months">

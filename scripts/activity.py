@@ -1,5 +1,6 @@
 """Build light/dark GitHub profile activity cards (Python standard library only)."""
-import os, json, urllib.request, datetime as dt, sys
+import os, json, urllib.request, datetime as dt, sys, math, base64
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from collections import defaultdict
 from html import escape
@@ -38,12 +39,41 @@ def collect():
     if len(ranked)>5: langs.append(('Other',sum(sizes[n] for n in ranked[5:])/total*100,'#8b949e'))
     return stats,weekly,langs,NOW.date().isoformat()
 
+BAND_H=150
+
+def band():
+    """Header band: darts fly from Deadpool into a dartboard. SMIL only; GitHub's <img> blocks external resources, so the PNG is embedded."""
+    cx,cy,D=100,78,7.0  # board centre, loop length in seconds
+    k=lambda *ts: ';'.join(f'{t/D:.4f}' for t in ts)
+    p=lambda r,a: f'{cx+r*math.cos(math.radians(a)):.2f},{cy+r*math.sin(math.radians(a)):.2f}'
+    out=[f'<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif"><g filter="url(#shadow)"><circle cx="{cx}" cy="{cy}" r="70" fill="#151515" stroke="#3a3a3a" stroke-width="2"/>']
+    for i,n in enumerate([20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5]):
+        a=-90+i*18; ring,single=('#d62828','#1b1b1b') if i%2==0 else ('#1f8a3b','#efe3c2')
+        for r1,r2,color in ((52,56,ring),(36,52,single),(32,36,ring),(7,32,single)):
+            out.append(f'<path d="M{p(r2,a-9)}A{r2},{r2} 0 0 1 {p(r2,a+9)}L{p(r1,a+9)}A{r1},{r1} 0 0 0 {p(r1,a-9)}Z" fill="{color}" stroke="#a7adb4" stroke-width=".35"/>')
+        x,y=p(63,a).split(',')
+        out.append(f'<text x="{x}" y="{y}" fill="#f0f0f0" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="central">{n}</text>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="7" fill="#1f8a3b" stroke="#a7adb4" stroke-width=".35"/><circle cx="{cx}" cy="{cy}" r="3.2" fill="#d62828"/></g>')
+    out.append(f'<image href="data:image/png;base64,{base64.b64encode((ROOT/"assets/deadpool.png").read_bytes()).decode()}" x="865" y="0" width="98" height="150"/>')
+    dart='<path d="M0 0L-10-1.2V1.2Z" fill="#d7dde3"/><rect x="-24" y="-2.6" width="14" height="5.2" rx="1.5" fill="#7d8894"/><rect x="-37" y="-1.1" width="13" height="2.2" fill="#2b2b2b"/><path d="M-35 0L-47-8H-52L-45 0L-52 8H-47Z" fill="#e5383b"/>'
+    for i,(tx,ty) in enumerate(((103,73),(94,84),(109,86))):
+        go=1+i*.8; hit=go+.5
+        out.append(f'''<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{k(0,go,go+.01,5.6,5.9,D)}" dur="{D}s" repeatCount="indefinite"/>
+<animateMotion path="M890 58Q480 -15 {tx} {ty}" rotate="auto" keyPoints="0;0;1;1" keyTimes="{k(0,go,hit,D)}" calcMode="linear" dur="{D}s" repeatCount="indefinite"/>
+<g>{dart}<animateTransform attributeName="transform" type="rotate" values="0;0;-7;5;-3;1;0;0" keyTimes="{k(0,hit,hit+.07,hit+.14,hit+.21,hit+.28,hit+.35,D)}" dur="{D}s" repeatCount="indefinite"/></g></g>''')
+    for ch,x,color,a,b in (('?',884,'#79b8ff',.1,1.1),('!',946,'#ff7b72',3.2,4.4)):
+        out.append(f'''<g transform="translate({x} 16)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{k(0,a,a+.01,b,b+.2,D)}" dur="{D}s" repeatCount="indefinite"/>
+<animateTransform attributeName="transform" type="scale" values="0;0;1.25;1;1;0;0" keyTimes="{k(0,a,a+.15,a+.25,b,b+.2,D)}" dur="{D}s" repeatCount="indefinite"/>
+<text fill="{color}" stroke="#0d1117" stroke-width="1.5" paint-order="stroke" font-size="22" font-weight="900" text-anchor="middle" dominant-baseline="central">{ch}</text></g></g>''')
+    out.append('</g>'); return '\n'.join(out)
+
 def render(theme, stats=None, weekly=None, langs=None, date=None):
     dark=theme=='dark'
     fg='#e6edf3' if dark else '#24292f'; muted='#aab4c2' if dark else '#57606a'; border='#737c86' if dark else '#c4cdd7'; a,b,c=('#565d63','#41464c','#858b90') if dark else ('#f4f7fa','#e6ebf0','#ffffff')
-    parts=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="290" viewBox="0 0 1000 290" role="img" aria-label="GitHub activity over the last 12 months">
-<defs><linearGradient id="base" x2="0.8" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="shine" cx="47%" cy="0%" r="79%" gradientTransform="translate(0 0) scale(1 .65)"><stop stop-color="{c}" stop-opacity=".78"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient><clipPath id="bar"><rect x="35" y="173" width="930" height="11" rx="5.5"/></clipPath></defs>
-<rect x="1" y="1" width="998" height="288" rx="23" fill="url(#base)" stroke="{border}" stroke-width="1.4"/><rect x="2" y="2" width="996" height="286" rx="22" fill="url(#shine)"/>
+    parts=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{290+BAND_H}" viewBox="0 0 1000 {290+BAND_H}" role="img" aria-label="GitHub activity over the last 12 months">
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter><linearGradient id="base" x2="0.8" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="shine" cx="47%" cy="0%" r="79%" gradientTransform="translate(0 0) scale(1 .65)"><stop stop-color="{c}" stop-opacity=".78"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient><clipPath id="bar"><rect x="35" y="173" width="930" height="11" rx="5.5"/></clipPath></defs>
+{band()}
+<g transform="translate(0 {BAND_H})"><rect x="1" y="1" width="998" height="288" rx="23" fill="url(#base)" stroke="{border}" stroke-width="1.4"/><rect x="2" y="2" width="996" height="286" rx="22" fill="url(#shine)"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">''']
     def label(x,y,t,size=13,color=muted,weight=600,anchor='start',spacing=0):
         parts.append(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" letter-spacing="{spacing}">{escape(str(t))}</text>')
@@ -73,11 +103,12 @@ def render(theme, stats=None, weekly=None, langs=None, date=None):
             parts.append(f'<circle cx="{x+6}" cy="{y-5}" r="6" fill="{escape(color)}"/>'); label(x+19,y,f'{name} {pct:.1f}%',15,fg,500)
     else: label(35,213,'Language data will appear after the first successful workflow.' if stats is None else 'No language data in public repositories.',14)
     label(965,269,'updated '+date if date else 'Waiting for first GitHub Actions run',12,weight=400,anchor='end')
-    parts.append('</g></svg>'); return '\n'.join(parts)
+    parts.append('</g></g></svg>'); return '\n'.join(parts)
 
 def main():
     args=(None,None,None,None) if '--placeholder' in sys.argv else collect()
     for theme in ('dark','light'):
-        (ROOT/f'activity-{theme}.svg').write_text(render(theme,*args),encoding='utf-8')
+        svg=render(theme,*args); ET.fromstring(svg)  # a malformed SVG shows as a broken image on the profile
+        (ROOT/f'activity-{theme}.svg').write_text(svg,encoding='utf-8')
 
 if __name__=='__main__': main()
