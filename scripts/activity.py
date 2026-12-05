@@ -54,15 +54,15 @@ def band():
         x,y=p(63,a).split(',')
         out.append(f'<text x="{x}" y="{y}" fill="#f0f0f0" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="central">{n}</text>')
     out.append(f'<circle cx="{cx}" cy="{cy}" r="7" fill="#1f8a3b" stroke="#a7adb4" stroke-width=".35"/><circle cx="{cx}" cy="{cy}" r="3.2" fill="#d62828"/></g>')
-    out.append(f'<image href="data:image/png;base64,{base64.b64encode((ROOT/"assets/deadpool.png").read_bytes()).decode()}" x="865" y="0" width="98" height="150"/>')
+    out.append(f'<image href="data:image/png;base64,{base64.b64encode((ROOT/"assets/deadpool.png").read_bytes()).decode()}" x="872" y="{BAND_H+1-170*.6:.0f}" width="110.5" height="170"/>')  # seat line sits at 60% of the PNG's height: put it on the card's top edge
     dart='<path d="M0 0L-10-1.2V1.2Z" fill="#d7dde3"/><rect x="-24" y="-2.6" width="14" height="5.2" rx="1.5" fill="#7d8894"/><rect x="-37" y="-1.1" width="13" height="2.2" fill="#2b2b2b"/><path d="M-35 0L-47-8H-52L-45 0L-52 8H-47Z" fill="#e5383b"/>'
     for i,(tx,ty) in enumerate(((103,73),(94,84),(109,86))):
         go=1+i*.8; hit=go+.5
         out.append(f'''<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{k(0,go,go+.01,5.6,5.9,D)}" dur="{D}s" repeatCount="indefinite"/>
-<animateMotion path="M890 58Q480 -15 {tx} {ty}" rotate="auto" keyPoints="0;0;1;1" keyTimes="{k(0,go,hit,D)}" calcMode="linear" dur="{D}s" repeatCount="indefinite"/>
+<animateMotion path="M925 112Q480 -15 {tx} {ty}" rotate="auto" keyPoints="0;0;1;1" keyTimes="{k(0,go,hit,D)}" calcMode="linear" dur="{D}s" repeatCount="indefinite"/>
 <g>{dart}<animateTransform attributeName="transform" type="rotate" values="0;0;-7;5;-3;1;0;0" keyTimes="{k(0,hit,hit+.07,hit+.14,hit+.21,hit+.28,hit+.35,D)}" dur="{D}s" repeatCount="indefinite"/></g></g>''')
-    for ch,x,color,a,b in (('?',884,'#79b8ff',.1,1.1),('!',946,'#ff7b72',3.2,4.4)):
-        out.append(f'''<g transform="translate({x} 16)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{k(0,a,a+.01,b,b+.2,D)}" dur="{D}s" repeatCount="indefinite"/>
+    for ch,x,color,a,b in (('?',905,'#79b8ff',.1,1.1),('!',955,'#ff7b72',3.2,4.4)):
+        out.append(f'''<g transform="translate({x} 58)"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{k(0,a,a+.01,b,b+.2,D)}" dur="{D}s" repeatCount="indefinite"/>
 <animateTransform attributeName="transform" type="scale" values="0;0;1.25;1;1;0;0" keyTimes="{k(0,a,a+.15,a+.25,b,b+.2,D)}" dur="{D}s" repeatCount="indefinite"/>
 <text fill="{color}" stroke="#0d1117" stroke-width="1.5" paint-order="stroke" font-size="22" font-weight="900" text-anchor="middle" dominant-baseline="central">{ch}</text></g></g>''')
     out.append('</g>'); return '\n'.join(out)
@@ -72,7 +72,6 @@ def render(theme, stats=None, weekly=None, langs=None, date=None):
     fg='#e6edf3' if dark else '#24292f'; muted='#aab4c2' if dark else '#57606a'; border='#737c86' if dark else '#c4cdd7'; a,b,c=('#565d63','#41464c','#858b90') if dark else ('#f4f7fa','#e6ebf0','#ffffff')
     parts=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="{290+BAND_H}" viewBox="0 0 1000 {290+BAND_H}" role="img" aria-label="GitHub activity over the last 12 months">
 <defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter><linearGradient id="base" x2="0.8" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><radialGradient id="shine" cx="47%" cy="0%" r="79%" gradientTransform="translate(0 0) scale(1 .65)"><stop stop-color="{c}" stop-opacity=".78"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient><clipPath id="bar"><rect x="35" y="173" width="930" height="11" rx="5.5"/></clipPath></defs>
-{band()}
 <g transform="translate(0 {BAND_H})"><rect x="1" y="1" width="998" height="288" rx="23" fill="url(#base)" stroke="{border}" stroke-width="1.4"/><rect x="2" y="2" width="996" height="286" rx="22" fill="url(#shine)"/>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">''']
     def label(x,y,t,size=13,color=muted,weight=600,anchor='start',spacing=0):
@@ -83,13 +82,13 @@ def render(theme, stats=None, weekly=None, langs=None, date=None):
         label(x,76,f'{stats[i]:,}' if stats is not None else '—',34,fg,700)
         label(x,99,title,12,spacing=1)
     if weekly:
-        peak=max(weekly) or 1; step=310/len(weekly)
+        peak=max(weekly) or 1; step=240/len(weekly)  # chart ends at x=855, clear of the dangling legs
         for i,v in enumerate(weekly):
-            h=max(2,67*v/peak); x=655+i*step
+            h=max(2,67*v/peak); x=615+i*step
             parts.append(f'<rect x="{x:.2f}" y="{109-h:.2f}" width="{max(1,step-1.3):.2f}" height="{h:.2f}" rx="2" fill="#58a6ff" opacity="{.3+.7*v/peak:.2f}"/>')
     else:
-        parts.append(f'<path d="M655 108 H965" stroke="{muted}" stroke-dasharray="3 4" opacity=".45"/>')
-    label(965,131,'CONTRIBUTIONS PER WEEK',12,anchor='end',spacing=1.0)
+        parts.append(f'<path d="M615 108 H855" stroke="{muted}" stroke-dasharray="3 4" opacity=".45"/>')
+    label(855,131,'CONTRIBUTIONS PER WEEK',12,anchor='end',spacing=1.0)
     label(35,158,'LANGUAGES',14,spacing=1.5)
     parts.append(f'<rect x="35" y="173" width="930" height="11" rx="5.5" fill="{muted}" opacity=".25"/>')
     if langs:
@@ -103,7 +102,7 @@ def render(theme, stats=None, weekly=None, langs=None, date=None):
             parts.append(f'<circle cx="{x+6}" cy="{y-5}" r="6" fill="{escape(color)}"/>'); label(x+19,y,f'{name} {pct:.1f}%',15,fg,500)
     else: label(35,213,'Language data will appear after the first successful workflow.' if stats is None else 'No language data in public repositories.',14)
     label(965,269,'updated '+date if date else 'Waiting for first GitHub Actions run',12,weight=400,anchor='end')
-    parts.append('</g></g></svg>'); return '\n'.join(parts)
+    parts.append('</g></g>\n'+band()+'\n</svg>'); return '\n'.join(parts)  # band last so the legs overlap the card
 
 def main():
     args=(None,None,None,None) if '--placeholder' in sys.argv else collect()
